@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal Dental Studio – Book your visit online</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p50:#FFF6F9;--p100:#FDE9F0;--p200:#F8D2E0;--p600:#C73A6A;--ink:#2B1D26;--mut:#7A6670;--line:#F1DCE5}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.5;padding-bottom:84px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fff;color:var(--ink)}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);animation:dropIn .5s ease backwards}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.3px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--p100);display:grid;place-items:center}
+.btn{background:var(--p600);color:#fff;padding:11px 18px;font-weight:700;transition:transform .15s}
+.btn.ghost{background:var(--p100);color:var(--p600)}
+.btn.big{width:100%;padding:14px;margin-top:6px}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5}
+.wrap{max-width:920px;margin:auto;padding:0 16px}
+.mut{color:var(--mut);font-size:14px}
+section{padding:26px 0}
+h1{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-1px;margin:12px 0}
+h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+h3{font-size:16px;font-weight:700}
+.hero{display:grid;gap:20px;align-items:center}
+@media(min-width:720px){.hero{grid-template-columns:1.2fr 1fr}}
+.pill{display:inline-block;background:var(--p100);color:var(--p600);font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;animation:slideL .5s ease backwards}
+.hero h1{animation:slideL .6s .1s ease backwards}
+.hero p{animation:slideL .6s .2s ease backwards;margin-bottom:16px;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;animation:riseUp .6s .3s ease backwards}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--mut)}
+.trust span:before{content:"✓ ";color:var(--p600);font-weight:700}
+.heroart{background:linear-gradient(145deg,var(--p100),var(--p50));border-radius:28px;min-height:200px;display:grid;place-items:center;animation:slideR .7s .2s ease backwards}
+.heroart svg{width:110px;height:110px;animation:float 4s ease-in-out infinite}
+.grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 12px 28px rgba(199,58,106,.12)}
+.img{height:140px;background:var(--p50);display:grid;place-items:center;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;justify-content:space-between;font-weight:700}
+.meta span{color:var(--mut);font-weight:500;font-size:13px}
+.cb .btn{margin-top:auto}
+.dr{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}
+.av{width:60px;height:60px;border-radius:50%;background:var(--p100);color:var(--p600);display:grid;place-items:center;font-weight:800;font-size:20px;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}
+.rv.l{transform:translateX(-32px)}.rv.r{transform:translateX(32px)}
+.rv.in{opacity:1;transform:none}
+.stars{color:#E0A100;letter-spacing:2px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;background:#fff;animation:riseUp .4s ease backwards}
+.r2{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:capitalize;white-space:nowrap}
+.s-pending{background:#FFF1D6;color:#9A6400}.s-confirmed{background:#DDF3E6;color:#1E7A45}.s-completed{background:#E7ECFA;color:#3A55A8}.s-cancelled{background:#F3E3E8;color:#8A4B63}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts button{padding:8px 14px;font-size:13px;font-weight:600;background:var(--p100);color:var(--p600)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:10px}
+.chip{background:var(--p50);color:var(--ink);padding:8px 14px;white-space:nowrap;text-transform:capitalize;border:1px solid var(--line)}
+.chip.on{background:var(--p600);color:#fff;border-color:var(--p600)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.slot{padding:10px 4px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600}
+.slot.on{background:var(--p600);color:#fff;border-color:var(--p600)}.slot:disabled{opacity:.35;text-decoration:line-through}
+.link{background:none;color:var(--p600);font-weight:700;padding:6px 0;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));animation:riseUp .5s .2s ease backwards}
+nav button{background:none;color:var(--mut);font-size:12px;font-weight:600;padding:8px 16px}
+nav button.on{color:var(--p600);background:var(--p100)}
+#sheet{position:fixed;inset:0;background:rgba(43,29,38,.45);display:none;align-items:flex-end;justify-content:center;z-index:30}
+#sheet.open{display:flex;animation:fadeIn .2s}
+#shb{background:#fff;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:sheetUp .32s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:640px){#sheet{align-items:center}#shb{border-radius:22px}}
+.x{float:right;width:34px;height:34px;background:var(--p100);color:var(--p600)}
+.pv{width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:center;margin:4px 0 8px;color:var(--ink)}
+#tst{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:40;transition:transform .3s;max-width:90vw;font-size:14px}
+#tst.on{transform:translateX(-50%) translateY(0)}
+footer{background:var(--p50);padding:28px 16px;text-align:center;margin-top:20px}
+@keyframes dropIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideL{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideR{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes riseUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo" id="lg"></div>Petal Dental Studio</div>
+  <button class="btn" onclick="openBook()">Book now</button>
+</header>
+
+<div id="home">
+  <section class="wrap hero">
+    <div>
+      <span class="pill">Now booking online</span>
+      <h1>Gentle dental care, booked in a minute.</h1>
+      <p class="mut">Choose your treatment, pick a doctor and grab a free slot. No phone calls, no waiting.</p>
+      <div class="row">
+        <button class="btn" onclick="openBook()">Book appointment</button>
+        <button class="btn ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">See treatments</button>
+      </div>
+      <div class="trust"><span>Online booking</span><span>Clear pricing</span><span>Experienced doctors</span></div>
+    </div>
+    <div class="heroart" id="ha"></div>
+  </section>
+  <section class="wrap" id="services"><h2 class="rv">Our treatments</h2><p class="mut rv">Transparent prices, no surprises.</p><div class="grid" id="svc"><p class="mut">Loading…</p></div></section>
+  <section class="wrap"><h2 class="rv">Meet your doctors</h2><div class="grid" id="docs"></div></section>
+  <section class="wrap"><h2 class="rv">Patient reviews</h2><div id="revs"></div></section>
+  <footer><b>Petal Dental Studio</b><p class="mut">Mon to Sat, 10 AM to 6 PM (closed Sundays)</p><p class="mut" style="margin-top:6px">Demo clinic with sample data</p></footer>
+</div>
+
+<div id="mine" class="wrap" style="display:none;padding-top:20px"><h2>My appointments</h2><div id="ml"></div></div>
+<div id="admin" class="wrap" style="display:none;padding-top:20px"><h2>Clinic admin</h2><div id="ad"></div></div>
+
+<nav>
+  <button id="t-home" class="on" onclick="show('home')">Home</button>
+  <button id="t-mine" onclick="show('mine')">Visits</button>
+  <button id="t-admin" onclick="show('admin')" style="display:none">Admin</button>
+  <button id="t-acc" onclick="openAuth()">Log in</button>
+</nav>
+
+<div id="sheet" onclick="if(event.target===this)closeSheet()"><div id="shb"></div></div>
+<div id="tst"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://fokhrmasldnemforkenp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9rVUR9Fx-klYjYTbsYnKkg_SgB1Uqhr";
+let sb = null;
+try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Number(n).toLocaleString('en-US');
+const TOOTH = '<svg viewBox="0 0 24 24" fill="none" stroke="#C73A6A" stroke-width="1.5" stroke-linejoin="round"><path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 4 2 7 .4 2.6.8 6.5 2.5 6.5 1.7 0 1.5-4 3.5-4s1.8 4 3.5 4c1.7 0 2.1-3.9 2.5-6.5.5-3 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>';
+$('#lg').innerHTML = TOOTH.replace('<svg', '<svg width="22" height="22"');
+$('#ha').innerHTML = TOOTH;
+const SLOTS = []; [10, 11, 12, 14, 15, 16, 17].forEach(h => SLOTS.push(h + ':00', h + ':30'));
+const t12 = t => { const [h, m] = t.split(':'); const n = +h; return ((n + 11) % 12 + 1) + ':' + m + (n < 12 ? ' AM' : ' PM'); };
+const ldate = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const nice = d => new Date(d + 'T00:00').toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
+const mins = t => +t.split(':')[0] * 60 + +t.split(':')[1];
+
+let user = null, me = null, services = [], doctors = [], reviews = [], mode = 'login', bk = {}, adminTab = 'bookings', stFilter = 'all', view = 'home';
+const isAdmin = () => !!me && me.role === 'admin';
+
+function toast(m){ const t = $('#tst'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200); }
+function sheet(h){ $('#shb').innerHTML = '<button class="x" onclick="closeSheet()" aria-label="Close">✕</button>' + h; $('#sheet').classList.add('open'); }
+function closeSheet(){ $('#sheet').classList.remove('open'); }
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+
+function show(v){
+  if (v === 'mine' && !user) return openAuth('Log in to see your appointments');
+  if (v === 'admin' && !isAdmin()) v = 'home';
+  view = v;
+  ['home', 'mine', 'admin'].forEach(x => { $('#' + x).style.display = x === v ? '' : 'none'; $('#t-' + x).classList.toggle('on', x === v); });
+  if (v === 'mine') loadMine();
+  if (v === 'admin') renderAdmin();
+  window.scrollTo(0, 0); reveal();
+}
+
+/* ---------- data + home ---------- */
+async function loadAll(){
+  const [s, d, r] = await Promise.all([
+    sb.from('dc_services').select('*').order('id'),
+    sb.from('dc_doctors').select('*').order('id'),
+    sb.from('dc_reviews').select('*').order('created_at', { ascending: false })
+  ]);
+  if (s.error) { $('#svc').innerHTML = '<p class="mut">Could not load: ' + esc(s.error.message) + '</p>'; return; }
+  services = s.data; doctors = d.data || []; reviews = r.data || [];
+  renderHome(); if (isAdmin() && view === 'admin') renderAdmin();
+}
+function renderHome(){
+  $('#svc').innerHTML = services.filter(s => s.active).map((s, i) => `<div class="card rv ${i % 2 ? 'r' : 'l'}"><div class="img">${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.name)}" loading="lazy">` : TOOTH.replace('<svg', '<svg width="48" height="48"')}</div>
+    <div class="cb"><h3>${esc(s.name)}</h3><p class="mut">${esc(s.description)}</p><div class="meta">${money(s.price)}<span>${s.duration_min} min</span></div><button class="btn ghost" onclick="openBook(${s.id})">Book this</button></div></div>`).join('') || '<p class="mut">No treatments yet.</p>';
+  $('#docs').innerHTML = doctors.filter(d => d.active).map((d, i) => `<div class="dr rv ${i % 2 ? 'r' : 'l'}"><div class="av">${d.image_url ? `<img src="${esc(d.image_url)}" alt="${esc(d.name)}" loading="lazy">` : esc(d.name.replace('Dr. ', '').charAt(0))}</div>
+    <div><h3>${esc(d.name)}</h3><div class="mut" style="color:var(--p600);font-weight:600">${esc(d.specialty)}</div><p class="mut">${esc(d.bio)}</p></div></div>`).join('');
+  const avg = reviews.length ? (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(1) : '–';
+  $('#revs').innerHTML = `<p class="mut rv"><span class="stars">★</span> ${avg} average from ${reviews.length} reviews</p><div class="grid">` +
+    reviews.slice(0, 6).map((r, i) => `<div class="card rv ${i % 2 ? 'r' : 'l'}"><div class="cb"><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div><p>${esc(r.comment)}</p><div class="mut">${esc(r.name)}</div>${isAdmin() ? `<button class="btn ghost" onclick="delReview(${r.id})">Delete</button>` : ''}</div></div>`).join('') +
+    `</div><div style="margin-top:14px"><button class="btn ghost" onclick="openReview()">Write a review</button></div>`;
+  reveal();
+}
+
+/* ---------- booking ---------- */
+function openBook(sid){
+  if (!user) return openAuth('Log in to book your visit');
+  const act = services.filter(s => s.active), docs = doctors.filter(d => d.active);
+  if (!act.length || !docs.length) return toast('Booking is not available yet');
+  bk = { service: sid || act[0].id, doctor: docs[0].id, date: '', time: '' };
+  sheet(`<h3>Book appointment</h3><div style="height:12px"></div>
+    <label>Treatment</label><select onchange="bk.service=+this.value">${act.map(s => `<option value="${s.id}" ${s.id == bk.service ? 'selected' : ''}>${esc(s.name)} · ${money(s.price)}</option>`).join('')}</select>
+    <label>Doctor</label><select onchange="bk.doctor=+this.value;bk.time='';loadSlots()">${docs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select>
+    <label>Date</label><input id="bd" type="date" min="${ldate(new Date())}" onchange="bk.date=this.value;bk.time='';loadSlots()">
+    <button class="link" id="sp" onclick="smartPick()">✨ Find earliest free slot</button>
+    <div id="slots"><p class="mut" style="margin-bottom:10px">Pick a date to see free times.</p></div>
+    <label>Notes (optional)</label><textarea id="bn" rows="2" placeholder="Anything we should know?"></textarea>
+    <button class="btn big" id="cbk" onclick="confirmBook()">Confirm booking</button>`);
+}
+async function loadSlots(){
+  const box = $('#slots'); if (!box) return;
+  if (!bk.date) { box.innerHTML = '<p class="mut" style="margin-bottom:10px">Pick a date to see free times.</p>'; return; }
+  if (new Date(bk.date + 'T00:00').getDay() === 0) { box.innerHTML = '<p class="mut" style="margin-bottom:10px">Closed on Sundays. Please pick another day.</p>'; return; }
+  box.innerHTML = '<p class="mut" style="margin-bottom:10px">Checking free times…</p>';
+  const { data, error } = await sb.rpc('dc_taken_slots', { p_doctor: bk.doctor, p_date: bk.date });
+  if (error) { box.innerHTML = '<p class="mut">' + esc(error.message) + '</p>'; return; }
+  const taken = new Set((data || []).map(r => r.appt_time)), now = new Date(), today = bk.date === ldate(now), nowM = now.getHours() * 60 + now.getMinutes();
+  box.innerHTML = '<div class="slots">' + SLOTS.map(t => `<button class="slot ${bk.time === t ? 'on' : ''}" ${taken.has(t) || (today && mins(t) <= nowM) ? 'disabled' : ''} onclick="pick('${t}')">${t12(t)}</button>`).join('') + '</div>';
+}
+function pick(t){ bk.time = t; document.querySelectorAll('.slot').forEach(b => b.classList.toggle('on', b.textContent === t12(t))); }
+async function smartPick(){
+  const btn = $('#sp'); btn.textContent = 'Searching…';
+  const now = new Date(), nowM = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i); if (d.getDay() === 0) continue;
+    const ds = ldate(d);
+    const { data } = await sb.rpc('dc_taken_slots', { p_doctor: bk.doctor, p_date: ds });
+    const taken = new Set((data || []).map(r => r.appt_time));
+    const free = SLOTS.find(t => !taken.has(t) && (i > 0 || mins(t) > nowM));
+    if (free) { bk.date = ds; bk.time = free; $('#bd').value = ds; await loadSlots(); btn.textContent = '✨ Find earliest free slot'; return toast('Earliest: ' + nice(ds) + ', ' + t12(free)); }
+  }
+  btn.textContent = '✨ Find earliest free slot'; toast('No free slots in the next 2 weeks');
+}
+async function confirmBook(){
+  if (!bk.date || !bk.time) return toast('Please choose a date and time');
+  const b = $('#cbk'); b.disabled = true; b.textContent = 'Booking…';
+  const { error } = await sb.from('dc_appointments').insert({ service_id: bk.service, doctor_id: bk.doctor, appt_date: bk.date, appt_time: bk.time, notes: $('#bn').value.trim() || null });
+  if (error) { b.disabled = false; b.textContent = 'Confirm booking'; if (error.code === '23505') { bk.time = ''; loadSlots(); return toast('That time was just taken. Pick another.'); } return toast(error.message); }
+  closeSheet(); toast('Booked! The clinic will confirm shortly'); show('mine');
+}
+
+/* ---------- my appointments ---------- */
+async function loadMine(){
+  const box = $('#ml'); box.innerHTML = '<p class="mut">Loading…</p>';
+  const { data, error } = await sb.from('dc_appointments').select('*,dc_services(name),dc_doctors(name)').eq('patient_id', user.id).order('appt_date', { ascending: false }).order('appt_time');
+  if (error) { box.innerHTML = '<p class="mut">' + esc(error.message) + '</p>'; return; }
+  const td = ldate(new Date());
+  box.innerHTML = data.map(a => `<div class="panel"><div class="r2"><div><h3>${esc(a.dc_services?.name)}</h3><div class="mut">${esc(a.dc_doctors?.name)}</div><div style="margin-top:4px;font-weight:600">${nice(a.appt_date)}, ${t12(a.appt_time)}</div></div><span class="tag s-${a.status}">${a.status}</span></div>
+    ${['pending', 'confirmed'].includes(a.status) && a.appt_date >= td ? `<div class="acts"><button onclick="cancelAppt(${a.id})">Cancel appointment</button></div>` : ''}</div>`).join('') || '<p class="mut" style="margin-top:8px">No appointments yet. Tap Book now to make your first one.</p>';
+}
+async function cancelAppt(id){
+  const { error } = await sb.rpc('dc_cancel_appointment', { p_id: id });
+  if (error) return toast(error.message);
+  toast('Appointment cancelled'); loadMine();
+}
+
+/* ---------- reviews ---------- */
+function openReview(){
+  if (!user) return openAuth('Log in to write a review');
+  sheet(`<h3>Write a review</h3><div style="height:12px"></div><label>Rating</label>
+    <select id="rr"><option value="5">5 – Excellent</option><option value="4">4 – Good</option><option value="3">3 – Okay</option><option value="2">2 – Poor</option><option value="1">1 – Bad</option></select>
+    <label>Your review</label><textarea id="rc" rows="3"></textarea><button class="btn big" onclick="sendReview()">Submit</button>`);
+}
+async function sendReview(){
+  const comment = $('#rc').value.trim(); if (!comment) return toast('Please write a few words');
+  const name = (me && me.full_name) || user.email.split('@')[0];
+  const { error } = await sb.from('dc_reviews').insert({ name, rating: +$('#rr').value, comment });
+  if (error) return toast(error.message);
+  closeSheet(); toast('Thanks for your review'); loadAll();
+}
+async function delReview(id){ const { error } = await sb.from('dc_reviews').delete().eq('id', id); if (error) return toast(error.message); toast('Review deleted'); loadAll(); }
+
+/* ---------- auth ---------- */
+function openAuth(msg){
+  if (user) return sheet(`<h3>Account</h3><p style="margin:8px 0 2px;font-weight:600">${esc((me && me.full_name) || '')}</p><p class="mut">${esc(user.email)}${isAdmin() ? ' · Admin' : ''}</p><div style="height:12px"></div><button class="btn big" onclick="logout()">Log out</button>`);
+  const login = mode === 'login';
+  sheet(`<h3>${login ? 'Log in' : 'Create your account'}</h3>${msg ? '<p class="mut" style="margin:6px 0">' + esc(msg) + '</p>' : ''}<div style="height:12px"></div>
+    ${login ? '' : '<input id="an" placeholder="Full name" autocomplete="name"><input id="ap" placeholder="Phone" inputmode="tel" autocomplete="tel">'}
+    <input id="ae" type="email" placeholder="Email" autocomplete="email"><input id="aw" type="password" placeholder="Password (min 6 characters)" autocomplete="${login ? 'current-password' : 'new-password'}">
+    <button class="btn big" id="ab" onclick="doAuth()">${login ? 'Log in' : 'Sign up'}</button>
+    <button class="link" style="margin-top:10px" onclick="mode='${login ? 'signup' : 'login'}';openAuth()">${login ? 'New patient? Create an account' : 'Already registered? Log in'}</button>`);
+}
+async function doAuth(){
+  const email = $('#ae').value.trim(), password = $('#aw').value, login = mode === 'login';
+  if (!email || password.length < 6) return toast('Enter an email and a 6+ character password');
+  let full_name = '', phone = '';
+  if (!login) { full_name = $('#an').value.trim(); phone = $('#ap').value.trim(); if (!full_name) return toast('Please enter your name'); }
+  const b = $('#ab'); b.disabled = true;
+  const res = login ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password, options: { data: { full_name, phone } } });
+  b.disabled = false;
+  if (res.error) return toast(res.error.message);
+  if (!res.data.session) return toast('Check your email to confirm your account');
+  closeSheet(); toast('Welcome!');
+}
+async function logout(){ await sb.auth.signOut(); closeSheet(); show('home'); toast('Logged out'); }
+async function afterAuth(session){
+  user = session ? session.user : null; me = null;
+  if (user) { const { data } = await sb.from('dc_profiles').select('*').eq('id', user.id).maybeSingle(); me = data; }
+  $('#t-admin').style.display = isAdmin() ? '' : 'none';
+  $('#t-acc').textContent = user ? 'Account' : 'Log in';
+  if (view === 'admin' && !isAdmin()) show('home'); else if (view === 'mine') { user ? loadMine() : show('home'); }
+  renderHome();
+}
+
+/* ---------- admin ---------- */
+function renderAdmin(){
+  if (!isAdmin()) return;
+  $('#ad').innerHTML = `<div class="chips">${['bookings', 'services', 'doctors'].map(t => `<button class="chip ${t === adminTab ? 'on' : ''}" onclick="adminTab='${t}';renderAdmin()">${t}</button>`).join('')}</div><div id="ab2"></div>`;
+  adminTab === 'bookings' ? adminBookings() : adminList(adminTab === 'services' ? 'dc_services' : 'dc_doctors');
+}
+async function adminBookings(){
+  const box = $('#ab2'); box.innerHTML = '<p class="mut">Loading…</p>';
+  const { data, error } = await sb.from('dc_appointments').select('*,dc_services(name),dc_doctors(name),dc_profiles(full_name,phone)').order('appt_date').order('appt_time');
+  if (error) { box.innerHTML = '<p class="mut">' + esc(error.message) + '</p>'; return; }
+  const list = data.filter(a => stFilter === 'all' || a.status === stFilter);
+  const act = (a, s, l) => `<button onclick="setStatus(${a.id},'${s}')">${l}</button>`;
+  box.innerHTML = `<div class="chips">${['all', 'pending', 'confirmed', 'completed', 'cancelled'].map(s => `<button class="chip ${s === stFilter ? 'on' : ''}" onclick="stFilter='${s}';adminBookings()">${s}</button>`).join('')}</div>` +
+    (list.map(a => `<div class="panel"><div class="r2"><div><h3>${esc(a.dc_profiles?.full_name || 'Patient')}</h3>${a.dc_profiles?.phone ? `<a class="mut" href="tel:${esc(a.dc_profiles.phone)}">${esc(a.dc_profiles.phone)}</a>` : ''}
+      <div style="margin-top:4px">${esc(a.dc_services?.name)} with ${esc(a.dc_doctors?.name)}</div><div style="font-weight:600">${nice(a.appt_date)}, ${t12(a.appt_time)}</div>${a.notes ? `<div class="mut">Note: ${esc(a.notes)}</div>` : ''}</div><span class="tag s-${a.status}">${a.status}</span></div>
+      <div class="acts">${a.status === 'pending' ? act(a, 'confirmed', 'Confirm') : ''}${a.status === 'confirmed' ? act(a, 'completed', 'Mark done') : ''}${['pending', 'confirmed'].includes(a.status) ? act(a, 'cancelled', 'Cancel') : ''}</div></div>`).join('') || '<p class="mut">No bookings here.</p>');
+}
+async function setStatus(id, s){ const { error } = await sb.from('dc_appointments').update({ status: s }).eq('id', id); if (error) return toast(error.message); toast('Marked ' + s); adminBookings(); }
+
+const F = { dc_services: [['name', 'Name'], ['description', 'Description', 't'], ['price', 'Price in $', 'n'], ['duration_min', 'Minutes', 'n']], dc_doctors: [['name', 'Name'], ['specialty', 'Specialty'], ['bio', 'Short bio', 't']] };
+function adminList(t){
+  const rows = t === 'dc_services' ? services : doctors;
+  $('#ab2').innerHTML = `<button class="btn" onclick="editRow('${t}',0)">+ Add new</button>` + rows.map(r => `<div class="panel"><div class="r2"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:44px;height:44px;font-size:16px">${r.image_url ? `<img src="${esc(r.image_url)}" alt="">` : esc(r.name.replace('Dr. ', '').charAt(0))}</div><div><h3>${esc(r.name)}</h3><div class="mut">${t === 'dc_services' ? money(r.price) : esc(r.specialty)}</div></div></div>${r.active ? '' : '<span class="tag s-cancelled">Hidden</span>'}</div><div class="acts"><button onclick="editRow('${t}',${r.id})">Edit</button></div></div>`).join('');
+}
+function editRow(t, id){
+  const r = (t === 'dc_services' ? services : doctors).find(x => x.id === id) || { active: true };
+  sheet(`<h3>${id ? 'Edit' : 'Add new'}</h3><div style="height:12px"></div>` + F[t].map(([k, l, ty]) => `<label>${l}</label>` + (ty === 't' ? `<textarea id="f_${k}" rows="3">${esc(r[k])}</textarea>` : `<input id="f_${k}" ${ty === 'n' ? 'type="number" inputmode="decimal"' : ''} value="${esc(r[k])}">`)).join('') +
+    `<label>Photo</label>${r.image_url ? `<img class="pv" src="${esc(r.image_url)}" alt="">` : ''}<input id="f_img" type="file" accept="image/*">
+    <label class="chk"><input id="f_active" type="checkbox" ${r.active ? 'checked' : ''} style="width:auto;margin:0"> Visible on website</label><button class="btn big" id="sv" onclick="saveRow('${t}',${id})">Save</button>`);
+}
+async function shrink(file){
+  const img = await createImageBitmap(file), s = Math.min(1, 900 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .82));
+}
+async function saveRow(t, id){
+  const o = { active: $('#f_active').checked };
+  for (const [k, , ty] of F[t]) { const v = $('#f_' + k).value.trim(); o[k] = ty === 'n' ? (+v || 0) : (v || null); }
+  if (!o.name) return toast('Name is required');
+  const b = $('#sv'); b.disabled = true; b.textContent = 'Saving…';
+  try {
+    const f = $('#f_img').files[0];
+    if (f) {
+      const path = t + '/' + Date.now() + '.jpg', up = await sb.storage.from('clinic').upload(path, await shrink(f), { contentType: 'image/jpeg' });
+      if (up.error) throw up.error;
+      o.image_url = sb.storage.from('clinic').getPublicUrl(path).data.publicUrl;
+    }
+    const { error } = id ? await sb.from(t).update(o).eq('id', id) : await sb.from(t).insert(o);
+    if (error) throw error;
+  } catch (e) { b.disabled = false; b.textContent = 'Save'; return toast(e.message || 'Could not save'); }
+  closeSheet(); toast('Saved'); loadAll();
+}
+
+/* ---------- start ---------- */
+if (!sb) {
+  $('#svc').innerHTML = '<p class="mut">Could not start. Check your internet and the Supabase URL and key at the top of the script.</p>';
+} else {
+  sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => afterAuth(session), 0); });
+  loadAll();
+}
+reveal();
+</script>
+</body>
+</html>
